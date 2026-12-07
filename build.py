@@ -3,7 +3,7 @@ from pybtex.database.input import bibtex
 def get_personal_data():
     name = ["Marcel", "Plocher"]
     email = "mp.marcel@outlook.de"
-    email_uni = "marcel.plocher@student.uni-tuebingen.de"
+    email_uni = "marcel.plocher@uni-tuebingen.de"
     #twitter = "test"
     github = "marcelplo1"
     bio_text = f"""
@@ -63,6 +63,11 @@ def get_paper_entry(entry_key, entry):
 
     s += f"""{generate_person_html(entry.persons['author'])} <br>"""
     s += f"""<span style="font-style: italic;">{entry.fields['booktitle']}</span>, {entry.fields['year']} <br>"""
+    if 'oral' in entry.fields.keys():
+        oral = entry.fields['oral']
+        if 'oral_url' in entry.fields.keys():
+            oral = f"""<a href="{entry.fields['oral_url']}" target="_blank">{oral}</a>"""
+        s += f"""<span style="color: red;">Oral presentation</span> at {oral} <br>"""
 
     artefacts = {'html': 'Project Page', 'pdf': 'Paper', 'supp': 'Supplemental', 'video': 'Video', 'poster': 'Poster', 'code': 'Code'}
     i = 0
